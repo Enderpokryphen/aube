@@ -11,6 +11,23 @@
 ![Vite](https://img.shields.io/badge/Vite-6-0A0B10?style=flat-square&logo=vite&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_API-0A0B10?style=flat-square)
 
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/preview-blanc.png" alt="AUBE // 破晓 — BLANC (Cobalt &amp; White) Edition" />
+      <br />
+      <sub><strong>BLANC EDITION</strong> — Cobalt × Off-White × Black</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/preview-noir.png" alt="AUBE // 破晓 — NOIR (Cobalt &amp; Black) Edition" />
+      <br />
+      <sub><strong>NOIR EDITION</strong> — Deep Ink × Luminous Cobalt</sub>
+    </td>
+  </tr>
+</table>
+
 </div>
 
 ---

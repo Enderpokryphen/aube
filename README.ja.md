@@ -6,6 +6,23 @@
 
 [Live Demo（デモを開く）](https://enderpokryphen.github.io/aube/) · [English README](./README.md)
 
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/preview-blanc.png" alt="AUBE // 破晓 — BLANC（青白）" />
+      <br />
+      <sub><strong>BLANC（青白）</strong></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/preview-noir.png" alt="AUBE // 破晓 — NOIR（黒青）" />
+      <br />
+      <sub><strong>NOIR（黒青）</strong></sub>
+    </td>
+  </tr>
+</table>
+
 </div>
 
 ---
