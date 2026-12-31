@@ -484,7 +484,6 @@ export const App: React.FC = () => {
           <EmptyHero
             activeModel={settings.model}
             connectionState={connectionState}
-            onSelectPrompt={(prompt) => void sendPrompt(prompt)}
             showHalftone={settings.showHalftone}
           />
         ) : (
