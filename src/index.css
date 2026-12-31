@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="blanc"] {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-tint: #eef1ff;
+  --cobalt: #0b1fff;
+  --cobalt-deep: #0714bd;
+  --cobalt-soft: rgba(11, 31, 255, 0.12);
+  --cobalt-line: rgba(11, 31, 255, 0.34);
+  --cobalt-faint: rgba(11, 31, 255, 0.08);
+  --ink: #0a0b10;
+  --ink-muted: #4b5068;
+  --ink-faint: #848aa6;
+  --on-cobalt: #f7f8fc;
+  --code-bg: #f0f2fb;
+  --obi-bg: #0b1fff;
+  --obi-fg: #f7f8fc;
+}
+
+[data-theme="noir"] {
+  --bg: #090b12;
+  --surface: #0f1320;
+  --surface-tint: #151c33;
+  --cobalt: #2946ff;
+  --cobalt-deep: #0b1fff;
+  --cobalt-soft: rgba(41, 70, 255, 0.22);
+  --cobalt-line: rgba(74, 102, 255, 0.42);
+  --cobalt-faint: rgba(41, 70, 255, 0.11);
+  --ink: #f4f6ff;
+  --ink-muted: #a6b0d1;
+  --ink-faint: #677299;
+  --on-cobalt: #f7f8fc;
+  --code-bg: #0b0e18;
+  --obi-bg: #0b1fff;
+  --obi-fg: #f7f8fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Space Grotesk", "Noto Serif SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
+
+.font-kanji {
+  font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Noto Serif SC", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Vertical graphic typography like OST jacket obi strips */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Subtle architectural grid overlay */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--cobalt-faint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cobalt-faint) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Halftone dot matrix accent (inspired by graphic print & Y2K editorial) */
+.bg-halftone {
+  background-image: radial-gradient(circle, var(--cobalt) 1.15px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-dense {
+  background-image: radial-gradient(circle, var(--cobalt) 1.4px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+/* Subtle diagonal stripe for technical metadata bands */
+.bg-hatch-cobalt {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    var(--cobalt-faint) 5px,
+    var(--cobalt-faint) 6px
+  );
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cobalt-line);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt);
+}
+
+/* Custom Range Slider */
+input[type="range"].reimei-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--cobalt-line);
+  outline: none;
+}
+
+input[type="range"].reimei-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  background: var(--cobalt);
+  border: 1.5px solid var(--bg);
+  transform: rotate(45deg);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].reimei-slider::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.25);
+}
+
+/* Editorial Markdown Prose Styling */
+.reimei-prose {
+  font-size: 0.95rem;
+  line-height: 1.82;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.reimei-prose > *:first-child {
+  margin-top: 0;
+}
+
+.reimei-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.reimei-prose p {
+  margin: 0.75rem 0;
+}
+
+.reimei-prose h1,
+.reimei-prose h2,
+.reimei-prose h3,
+.reimei-prose h4 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.reimei-prose h1 {
+  font-size: 1.65rem;
+  border-bottom: 1px solid var(--cobalt);
+  padding-bottom: 0.25rem;
+}
+
+.reimei-prose h2 {
+  font-size: 1.35rem;
+  color: var(--cobalt);
+}
+
+.reimei-prose h3 {
+  font-size: 1.12rem;
+}
+
+.reimei-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reimei-prose a {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reimei-prose ul,
+.reimei-prose ol {
+  margin: 0.7rem 0;
+  padding-left: 1.35rem;
+}
+
+.reimei-prose ul {
+  list-style-type: none;
+  padding-left: 1.1rem;
+}
+
+.reimei-prose ul > li {
+  position: relative;
+  margin: 0.35rem 0;
+}
+
+.reimei-prose ul > li::before {
+  content: "✦";
+  position: absolute;
+  left: -1.1rem;
+  color: var(--cobalt);
+  font-size: 0.7rem;
+  top: 0.12rem;
+}
+
+.reimei-prose ol {
+  list-style-type: decimal-leading-zero;
+}
+
+.reimei-prose ol > li {
+  margin: 0.35rem 0;
+}
+
+.reimei-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid var(--cobalt);
+  background: var(--cobalt-faint);
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-style: italic;
+  font-size: 1.02rem;
+}
+
+.reimei-prose code:not(pre code) {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  padding: 0.12rem 0.38rem;
+  background: var(--cobalt-faint);
+  border: 1px solid var(--cobalt-line);
+  color: var(--cobalt);
+}
+
+.reimei-prose hr {
+  border: none;
+  border-top: 1px solid var(--cobalt-line);
+  margin: 1.25rem 0;
+}
+
+.reimei-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+
+.reimei-prose th,
+.reimei-prose td {
+  border: 1px solid var(--cobalt-line);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.reimei-prose th {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
